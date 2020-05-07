@@ -1,3 +1,9 @@
+## 目次
+1. [店一覧取得](#getShops)
+2. [店取得](#getShop)
+  
+  
+<a id="getShops"></a>
 ## GET /api/shops
 登録された店一覧を取得する
 
@@ -81,7 +87,7 @@
         ]
     }
 
-  
+<a id="getShop"></a>
 ## GET /api/shops/<int: shopId>
 登録された店一覧を取得する
 
