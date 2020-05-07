@@ -56,7 +56,7 @@
 ### **返り値**
     {
         currentPage: リクエストに使ったページ番号
-        totalPage: htiCountをlimitで割ったもの
+        totalPage: hitCountをリクエストに使ったlimitで割ったもの
         hitCount: 絞り込みに一致した数
         shops: [
             {
