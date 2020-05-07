@@ -1,5 +1,5 @@
 ## GET /api/shops
-登録されたショップ一覧を取得する
+登録された店一覧を取得する
 
 ### **パラメータ**
 #### limit
@@ -15,15 +15,13 @@
 　0 登録順  
 　1 店舗名前順  
 　2 レビュー人気度  
-　3 位置情報順
-
+　3 位置情報順  
 デフォルト: 2
 
 #### direction
 検索結果のソート方向  
 　0 降順(大きいものから小さい方へ)  
-　1 昇順(小さいものから大きい方へ)
-
+　1 昇順(小さいものから大きい方へ)  
 デフォルト: 0
 
 #### keyword
@@ -56,26 +54,59 @@
 - 範囲km: range (任意 / デフォルト10km)
 
 ### **返り値**
-    id: 店の管理番号
-    name: 店舗名
-    address: 住所
-    latitude: 緯度
-    longitude: 経度
-    tel: 電話番号
-    rating: 評価(小数)
-    tag: カンマで区切ったタグ配列
-    takeout: テイクアウト可否(true/false)
-    firstDelivery: 宅配可否(true/false)
-    thirdDelivery: 第三者宅配可否(true/false)
-    orderUrl: 注文方法へのリンク
-    siteUrl: 公式サイト等へのリンク
-    imageUrl: 紹介画像へのリンク
-    mapIframe: iframeによる埋め込みマップ
-    extraInfo: その他の情報
-    distance: 現在位置からの距離km (小数またはnull)
+    {
+        currentPage: リクエストに使ったページ番号
+        totalPage: htiCountをlimitで割ったもの
+        hitCount: 絞り込みに一致した数
+        shops: [
+            {
+                id: 店の管理番号
+                name: 店舗名
+                address: 住所
+                latitude: 緯度
+                longitude: 経度
+                tel: 電話番号
+                rating: 評価(小数)
+                tag: カンマで区切ったタグ配列
+                takeout: テイクアウト可否(true/false)
+                firstDelivery: 宅配可否(true/false)
+                thirdDelivery: 第三者宅配可否(true/false)
+                orderUrl: 注文方法へのリンク
+                siteUrl: 公式サイト等へのリンク
+                imageUrl: 紹介画像へのリンク
+                mapIframe: iframeによる埋め込みマップ
+                extraInfo: その他の追加情報
+                distance: 現在位置からの距離km (小数またはnull)
+            }
+        ]
+    }
 
 ## GET /api/shops/<int: shopId>
-登録されたショップ一覧を取得する
+登録された店一覧を取得する
 
 ### **パラメータ**
-#### limit
+#### 現在位置からの距離も必要な場合
+下記パラメータをつける
+- 緯度: latitude (必須)
+- 経度: longitude (必須)
+
+### **返り値**
+    {
+        id: 店の管理番号
+        name: 店舗名
+        address: 住所
+        latitude: 緯度
+        longitude: 経度
+        tel: 電話番号
+        rating: 評価(小数)
+        tag: カンマで区切ったタグ配列
+        takeout: テイクアウト可否(true/false)
+        firstDelivery: 宅配可否(true/false)
+        thirdDelivery: 第三者宅配可否(true/false)
+        orderUrl: 注文方法へのリンク
+        siteUrl: 公式サイト等へのリンク
+        imageUrl: 紹介画像へのリンク
+        mapIframe: iframeによる埋め込みマップ
+        extraInfo: その他の情報
+        distance: 現在位置からの距離km (小数またはnull)
+    }
