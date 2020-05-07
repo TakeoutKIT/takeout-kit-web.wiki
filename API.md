@@ -81,6 +81,7 @@
         ]
     }
 
+  
 ## GET /api/shops/<int: shopId>
 登録された店一覧を取得する
 
