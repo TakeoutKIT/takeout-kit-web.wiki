@@ -4,10 +4,10 @@
   
   
 <a id="getShops"></a>
-## GET /api/shops
+## POST /api/shops
 登録された店一覧を取得する
 
-### **パラメータ**
+### **パラメータ(json)**
 #### limit
 1回で取得する個数  
 デフォルト: 20
