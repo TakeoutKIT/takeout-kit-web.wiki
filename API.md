@@ -4,8 +4,9 @@
   
   
 <a id="getShops"></a>
-## POST /api/shops
-登録された店一覧を取得する
+## POST/GET /api/shops
+登録された店一覧を取得する  
+位置情報を用いる場合はPOSTでなければならない
 
 ### **パラメータ(json)**
 #### limit
